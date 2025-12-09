@@ -1,0 +1,8 @@
+a.out
+*.swap
+*.class
+*.log
+*.tmp
+.DS_Store
+*.o
+*.bak
