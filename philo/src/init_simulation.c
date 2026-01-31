@@ -1,0 +1,91 @@
+#include "philo.h"
+
+static int	init_forks(t_simulation_state *state)
+{
+	int	i;
+
+	state->forks = malloc(sizeof(pthread_mutex_t *) * state->n_philos);
+	if (!state->forks)
+		return (1);
+	i = 0;
+	while (i < state->n_philos)
+	{
+		state->forks[i] = malloc(sizeof(pthread_mutex_t));
+		if (!state->forks[i])
+			return (1); // Nota: En un código real, aquí deberíamos liberar los anteriores
+		if (pthread_mutex_init(state->forks[i], NULL) != 0)
+			return (1);
+		i++;
+	}
+	return (0);
+}
+
+static int	init_philos(t_simulation_state *state)
+{
+	int	i;
+
+	state->philos = malloc(sizeof(t_philo) * state->n_philos);
+	if (!state->philos)
+		return (1);
+	i = 0;
+	while (i < state->n_philos)
+	{
+		state->philos[i].id = i + 1;
+		state->philos[i].eaten_meals = 0;
+		state->philos[i].last_meal = state->start_time;
+		state->philos[i].state = state;
+		// Inicializamos el mutex propio de cada filósofo (meal_lock)
+		if (pthread_mutex_init(&state->philos[i].meal_lock, NULL) != 0)
+			return (1);
+		// Asignación de tenedores:
+		// Izquierda = tenedor actual
+		// Derecha = siguiente tenedor (circularidad con módulo %)
+		state->philos[i].left_fork = state->forks[i];
+		state->philos[i].right_fork = state->forks[(i + 1) % state->n_philos];
+		i++;
+	}
+	return (0);
+}
+
+static int	init_global_mutexes(t_simulation_state *state)
+{
+	state->write_lock = malloc(sizeof(pthread_mutex_t));
+	if (!state->write_lock)
+		return (1);
+	if (pthread_mutex_init(state->write_lock, NULL) != 0)
+		return (1);
+	// sim_lock no es un puntero en nuestra nueva estructura, así que pasamos su dirección
+	if (pthread_mutex_init(&state->sim_lock, NULL) != 0)
+		return (1);
+	return (0);
+}
+
+/*
+** Inicializa toda la simulación.
+** 1. Parsea los argumentos numéricos.
+** 2. Inicializa los mutex globales.
+** 3. Inicializa los tenedores.
+** 4. Inicializa los filósofos.
+*/
+void	init_simulation(t_simulation_state *state, int ac, char **av)
+{
+	state->n_philos = (int)ft_atol(av[1]);
+	state->time_to[TIME_TO_DIE] = ft_atol(av[2]);
+	state->time_to[TIME_TO_EAT] = ft_atol(av[3]);
+	state->time_to[TIME_TO_SLEEP] = ft_atol(av[4]);
+	state->max_meals = -1;
+	if (ac == 6)
+		state->max_meals = (int)ft_atol(av[5]);
+	
+	state->simulation_running = 1; // True: la simulación empieza activa
+	state->start_time = get_time(); // Usamos nuestra función precisa de time.c
+
+	// Si alguna inicialización falla, llamamos al error handler
+	if (init_global_mutexes(state))
+		error_handler(MALLOC_ERROR);
+	if (init_forks(state))
+		error_handler(MALLOC_ERROR);
+	if (init_philos(state))
+		error_handler(MALLOC_ERROR);
+}
+
