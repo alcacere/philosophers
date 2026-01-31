@@ -6,7 +6,7 @@
 /*   By: alcacere <alcacere@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/31 21:48:14 by alcacere          #+#    #+#             */
-/*   Updated: 2026/01/31 22:13:35 by alcacere         ###   ########.fr       */
+/*   Updated: 2026/01/31 23:02:07 by alcacere         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ static int	init_philos(t_simulation_state *state)
 		state->philos[i].eaten_meals = 0;
 		state->philos[i].last_meal = state->start_time;
 		state->philos[i].state = state;
-		if (pthread_mutex_init(state->philos[i].meal_lock, NULL) != 0)
+		if (pthread_mutex_init(&state->philos[i].meal_lock, NULL) != 0)
 			return (1);
 		state->philos[i].left_fork = state->forks[i];
 		state->philos[i].right_fork = state->forks[(i + 1) % state->n_philos];
@@ -62,7 +62,7 @@ static int	init_global_mutexes(t_simulation_state *state)
 		return (1);
 	if (pthread_mutex_init(state->write_lock, NULL) != 0)
 		return (1);
-	if (pthread_mutex_init(state->sim_lock, NULL) != 0)
+	if (pthread_mutex_init(&state->sim_lock, NULL) != 0)
 		return (1);
 	return (0);
 }

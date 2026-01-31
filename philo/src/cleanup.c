@@ -6,7 +6,7 @@
 /*   By: alcacere <alcacere@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/31 21:48:27 by alcacere          #+#    #+#             */
-/*   Updated: 2026/01/31 22:10:00 by alcacere         ###   ########.fr       */
+/*   Updated: 2026/01/31 23:05:55 by alcacere         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ static void	clean_philos(t_simulation_state *state)
 	i = 0;
 	while (i < state->n_philos)
 	{
-		pthread_mutex_destroy(state->philos[i].meal_lock);
+		pthread_mutex_destroy(&state->philos[i].meal_lock);
 		i++;
 	}
 	free(state->philos);
@@ -57,6 +57,6 @@ void	cleanup(t_simulation_state *state)
 		pthread_mutex_destroy(state->write_lock);
 		free(state->write_lock);
 	}
-	pthread_mutex_destroy(state->sim_lock);
+	pthread_mutex_destroy(&state->sim_lock);
 }
 
