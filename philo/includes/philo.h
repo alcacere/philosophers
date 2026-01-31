@@ -72,4 +72,7 @@ void	init_simulation(t_simulation_state *state, int ac, char **av);
 long	get_time(void);
 void	ft_usleep(long time_in_ms);
 
+// routine functions;
+void	*routine(void *arg);
+
 #endif

@@ -1,5 +1,8 @@
 #include "philo.h"
 
+/*
+** Escribe un mensaje de estado de forma segura.
+*/
 void	print_message(t_philo *philo, char *str)
 {
 	long	time;
@@ -16,50 +19,65 @@ void	print_message(t_philo *philo, char *str)
 }
 
 /*
-** Rutina de comer blindada contra Deadlocks.
-** - Filósofos IMPARES: Toman tenedor izquierdo -> tenedor derecho.
-** - Filósofos PARES: Toman tenedor derecho -> tenedor izquierdo.
-** Esto rompe la circularidad del bloqueo.
+** Helper para actualizar la última comida de forma segura (Mutex).
 */
-static void	eat_routine(t_philo *philo)
+static void	update_meal_status(t_philo *philo)
 {
-	pthread_mutex_t	*first_fork;
-	pthread_mutex_t	*second_fork;
-
-	if (philo->id % 2 == 0)
-	{
-		first_fork = philo->right_fork;
-		second_fork = philo->left_fork;
-	}
-	else
-	{
-		first_fork = philo->left_fork;
-		second_fork = philo->right_fork;
-	}
-	pthread_mutex_lock(first_fork);
-	print_message(philo, "has taken a fork");
-	if (philo->state->n_philos == 1)
-	{
-		ft_usleep(philo->state->time_to[TIME_TO_DIE]);
-		pthread_mutex_unlock(first_fork);
-		return ;
-	}
-	pthread_mutex_lock(second_fork);
-	print_message(philo, "has taken a fork");
-	print_message(philo, "is eating");
 	pthread_mutex_lock(&philo->meal_lock);
 	philo->last_meal = get_time();
 	philo->eaten_meals++;
 	pthread_mutex_unlock(&philo->meal_lock);
-	ft_usleep(philo->state->time_to[TIME_TO_EAT]);
-	pthread_mutex_unlock(second_fork);
-	pthread_mutex_unlock(first_fork);
 }
 
 /*
-** Verifica si la simulación debe detenerse.
-** Retorna 0 (false) si la simulación terminó, 1 (true) si sigue.
+** Helper para tomar los tenedores en el orden correcto.
+** Retorna los punteros a los tenedores elegidos mediante first y second.
 */
+static void	lock_forks(t_philo *philo, pthread_mutex_t **first,
+						pthread_mutex_t **second)
+{
+	if (philo->id % 2 == 0)
+	{
+		*first = philo->right_fork;
+		*second = philo->left_fork;
+	}
+	else
+	{
+		*first = philo->left_fork;
+		*second = philo->right_fork;
+	}
+	pthread_mutex_lock(*first);
+	print_message(philo, "has taken a fork");
+	if (philo->state->n_philos != 1)
+	{
+		pthread_mutex_lock(*second);
+		print_message(philo, "has taken a fork");
+	}
+}
+
+/*
+** Rutina de comer orquestada.
+** Cumple con la norma (< 25 líneas) delegando lógica a helpers.
+*/
+static void	eat_routine(t_philo *philo)
+{
+	pthread_mutex_t	*first;
+	pthread_mutex_t	*second;
+
+	lock_forks(philo, &first, &second);
+	if (philo->state->n_philos == 1)
+	{
+		ft_usleep(philo->state->time_to[TIME_TO_DIE]);
+		pthread_mutex_unlock(first);
+		return ;
+	}
+	print_message(philo, "is eating");
+	update_meal_status(philo);
+	ft_usleep(philo->state->time_to[TIME_TO_EAT]);
+	pthread_mutex_unlock(second);
+	pthread_mutex_unlock(first);
+}
+
 static int	is_simulation_active(t_philo *philo)
 {
 	int	active;
@@ -70,9 +88,6 @@ static int	is_simulation_active(t_philo *philo)
 	return (active);
 }
 
-/*
-** Punto de entrada del hilo.
-*/
 void	*routine(void *arg)
 {
 	t_philo	*philo;
@@ -92,8 +107,7 @@ void	*routine(void *arg)
 		if (!is_simulation_active(philo))
 			break ;
 		print_message(philo, "is thinking");
-		usleep(100); 
 	}
-	return ;
+	return (NULL);
 }
 
