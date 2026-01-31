@@ -1,0 +1,38 @@
+#include "philo.h"
+
+int		ft_isblanc(char c)
+{
+	return (c == ' ' || (c >= 7 && c <= 13));
+}
+
+int		ft_isdigit(char c)
+{
+	return (c >= '0' && c <= '9');
+}
+
+long	ft_atol(char *str)
+{
+	long	result;
+	int		sign;
+
+	result = 0;
+	sign = 1;
+	while (ft_isblanc(*str))
+		str++;
+	if (*str == '+' || *str == '-')
+	{
+		if (*str == '-')
+			return (-1);
+		str++;
+	}
+	while (*str && ft_isdigit(*str))
+	{
+		result = result * 10 + (*str - '0');
+		if (result >= INT_MAX)
+			return (-1);
+		str++;
+	}
+	if (*str != '\0')
+		return (-1);
+	return (result * sign);
+}
