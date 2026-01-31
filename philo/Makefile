@@ -1,0 +1,43 @@
+NAME = philo
+
+CC = gcc
+CFLAGS = -Wall -Wextra -Werror -pthread
+
+RM = rm -rf
+
+SRCS_DIR = src/
+OBJS_DIR = obj/
+BIN_DIR = bin/
+INCS_DIR = includes/
+
+SRCS = ./$(SRCS_DIR)main.c \
+		./$(SRCS_DIR)parser.c \
+		./$(SRCS_DIR)error_handler.c \
+		./$(SRCS_DIR)validation_utils.c
+
+OBJS = $(patsubst $(SRCS_DIR)%.c, $(OBJS_DIR)%.o, $(SRCS))
+
+CFLAGS += -I$(INCS_DIR)
+
+EXECUTABLE = $(BIN_DIR)$(NAME)
+
+all: $(EXECUTABLE)
+
+$(EXECUTABLE): $(OBJS)
+	@mkdir -p $(BIN_DIR)
+	$(CC) $(CFLAGS) -o $@ $(OBJS)
+	@echo "philo compiled successfully in $(EXECUTABLE)!"
+
+$(OBJS_DIR)/%.o: $(SRCS_DIR)%.c
+	@mkdir -p $(OBJS_DIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	$(RM) $(OBJS_DIR)
+
+fclean: clean
+	$(RM) $(EXECUTABLE)
+
+re: fclean all
+
+.PHONY: all clean fclean re
