@@ -1,6 +1,6 @@
 #include "philo.h"
 
-void	init_simulation(t_simulation_state state, int ac, char **av)
+static void	init_simulation(t_simulation_state state, int ac, char **av)
 {
 	state.n_philos = ft_atol(av[1]);
 	state.time_to[TIME_TO_DIE] = ft_atol(av[2]);
@@ -12,7 +12,7 @@ void	init_simulation(t_simulation_state state, int ac, char **av)
 		state.max_meals = -1;
 }
 
-void	validate_args(t_simulation_state state)
+static void	validate_args(t_simulation_state state)
 {
 	if (state.n_philos < 1 || state.n_philos > 200)
 		error_handler(MAX_PHILO_ERROR);
@@ -25,7 +25,7 @@ void	validate_args(t_simulation_state state)
 
 void	parse_input(int ac, char **av, t_simulation_state state)
 {
-	if (ac < 5)
+	if (ac < 5 || ac > 6)
 		error_handler(NUM_ARG_ERROR);
 	init_simulation(state, ac, av);
 	validate_args(state);

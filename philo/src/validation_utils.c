@@ -1,11 +1,11 @@
 #include "philo.h"
 
-int		ft_isblanc(char c)
+static int		ft_isblanc(char c)
 {
 	return (c == ' ' || (c >= 7 && c <= 13));
 }
 
-int		ft_isdigit(char c)
+static int		ft_isdigit(char c)
 {
 	return (c >= '0' && c <= '9');
 }
