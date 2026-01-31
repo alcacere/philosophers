@@ -1,38 +1,40 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   routine.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: alcacere <alcacere@student.42madrid.com>   +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/31 21:47:30 by alcacere          #+#    #+#             */
+/*   Updated: 2026/01/31 22:08:14 by alcacere         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "philo.h"
 
-/*
-** Escribe un mensaje de estado de forma segura.
-*/
 void	print_message(t_philo *philo, char *str)
 {
 	long	time;
 
 	pthread_mutex_lock(philo->state->write_lock);
-	pthread_mutex_lock(&philo->state->sim_lock);
+	pthread_mutex_lock(philo->state->sim_lock);
 	if (philo->state->simulation_running)
 	{
 		time = get_time() - philo->state->start_time;
 		printf("%ld %d %s\n", time, philo->id, str);
 	}
-	pthread_mutex_unlock(&philo->state->sim_lock);
+	pthread_mutex_unlock(philo->state->sim_lock);
 	pthread_mutex_unlock(philo->state->write_lock);
 }
 
-/*
-** Helper para actualizar la última comida de forma segura (Mutex).
-*/
 static void	update_meal_status(t_philo *philo)
 {
-	pthread_mutex_lock(&philo->meal_lock);
+	pthread_mutex_lock(philo->meal_lock);
 	philo->last_meal = get_time();
 	philo->eaten_meals++;
-	pthread_mutex_unlock(&philo->meal_lock);
+	pthread_mutex_unlock(philo->meal_lock);
 }
 
-/*
-** Helper para tomar los tenedores en el orden correcto.
-** Retorna los punteros a los tenedores elegidos mediante first y second.
-*/
 static void	lock_forks(t_philo *philo, pthread_mutex_t **first,
 						pthread_mutex_t **second)
 {
@@ -55,10 +57,6 @@ static void	lock_forks(t_philo *philo, pthread_mutex_t **first,
 	}
 }
 
-/*
-** Rutina de comer orquestada.
-** Cumple con la norma (< 25 líneas) delegando lógica a helpers.
-*/
 static void	eat_routine(t_philo *philo)
 {
 	pthread_mutex_t	*first;
@@ -82,9 +80,9 @@ static int	is_simulation_active(t_philo *philo)
 {
 	int	active;
 
-	pthread_mutex_lock(&philo->state->sim_lock);
+	pthread_mutex_lock(philo->state->sim_lock);
 	active = philo->state->simulation_running;
-	pthread_mutex_unlock(&philo->state->sim_lock);
+	pthread_mutex_unlock(philo->state->sim_lock);
 	return (active);
 }
 

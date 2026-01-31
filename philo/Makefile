@@ -13,7 +13,12 @@ INCS_DIR = includes/
 SRCS = ./$(SRCS_DIR)main.c \
 		./$(SRCS_DIR)parser.c \
 		./$(SRCS_DIR)error_handler.c \
-		./$(SRCS_DIR)validation_utils.c
+		./$(SRCS_DIR)validation_utils.c \
+		./$(SRCS_DIR)monitor.c \
+		./$(SRCS_DIR)routine.c \
+		./$(SRCS_DIR)time.c \
+		./$(SRCS_DIR)cleanup.c \
+		./$(SRCS_DIR)init_simulation.c
 
 OBJS = $(patsubst $(SRCS_DIR)%.c, $(OBJS_DIR)%.o, $(SRCS))
 
@@ -36,7 +41,7 @@ clean:
 	$(RM) $(OBJS_DIR)
 
 fclean: clean
-	$(RM) $(EXECUTABLE)
+	$(RM) $(EXECUTABLE) $(BIN_DIR)
 
 re: fclean all
 

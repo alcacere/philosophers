@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   philo.h                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: alcacere <alcacere@student.42madrid.com>   +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/31 21:48:37 by alcacere          #+#    #+#             */
+/*   Updated: 2026/01/31 22:32:29 by alcacere         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef PHILO_H
 # define PHILO_H
 
@@ -39,29 +51,29 @@ typedef struct s_simulation_state t_simulation_state;
 typedef struct s_philo
 {
 	pthread_t			thread_id;
-	int					id;					// ID del filósofo (1 a n_philos)
-	int					eaten_meals;		// Contador de comidas
-	long				last_meal;			// Última vez que comió (ms)
-	pthread_mutex_t		meal_lock;			// CRITICO: Protege last_meal y eaten_meals
+	int					id;
+	int					eaten_meals;
+	long				last_meal;
+	pthread_mutex_t		meal_lock;
 	pthread_mutex_t		*left_fork;
 	pthread_mutex_t		*right_fork;
-	t_simulation_state	*state;				// Puntero al estado general (antes table_state)
+	t_simulation_state	*state;
 } t_philo;
 
 typedef struct s_simulation_state
-	pthread_mutex_t		**forks;			// Array de mutex para los tenedores
-	int					simulation_running;	// Bandera para detener la simulación
-	pthread_mutex_t		sim_lock;			// Protege la bandera simulation_running (antes dead_lock)
-	pthread_mutex_t		*write_lock;		// Para evitar mensajes entremezclados en printf
-	t_philo				*philos;			// Array de estructuras de filósofos
+{
+	pthread_mutex_t		**forks;
+	int					simulation_running;
+	pthread_mutex_t		sim_lock;
+	pthread_mutex_t		*write_lock;
+	t_philo				*philos;
 	long				start_time;
-	long				time_to[3];			// die, eat, sleep
+	long				time_to[3];
 	int					n_philos;
 	int					max_meals;
 } t_simulation_state;
 
 // Parsing functions;
-void	error_handler(t_error error);
 void	parse_input(int ac, char **av, t_simulation_state *state);
 long	ft_atol(const char *str);
 
@@ -74,5 +86,10 @@ void	ft_usleep(long time_in_ms);
 
 // routine functions;
 void	*routine(void *arg);
+void	*monitor_routine(void *arg);
+
+// error & cleanup
+void	error_exit(t_error error, t_simulation_state *state);
+void	cleanup(t_simulation_state *state);
 
 #endif
