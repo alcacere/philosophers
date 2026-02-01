@@ -16,7 +16,7 @@ long	get_time(void)
 	struct timeval	time_value;
 
 	if (gettimeofday(&time_value, NULL))
-		return(error_exit(UNKNOWN_ERROR, NULL), 0);
+		return (error_exit(UNKNOWN_ERROR, NULL), 0);
 	return ((time_value.tv_sec * 1000) + (time_value.tv_usec / 1000));
 }
 

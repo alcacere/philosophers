@@ -18,7 +18,8 @@ SRCS = ./$(SRCS_DIR)main.c \
 		./$(SRCS_DIR)routine.c \
 		./$(SRCS_DIR)time.c \
 		./$(SRCS_DIR)cleanup.c \
-		./$(SRCS_DIR)init_simulation.c
+		./$(SRCS_DIR)init_simulation.c \
+		./$(SRCS_DIR)print_msg.c
 
 OBJS = $(patsubst $(SRCS_DIR)%.c, $(OBJS_DIR)%.o, $(SRCS))
 

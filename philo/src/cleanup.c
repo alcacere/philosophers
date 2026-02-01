@@ -59,4 +59,3 @@ void	cleanup(t_simulation_state *state)
 	}
 	pthread_mutex_destroy(&state->sim_lock);
 }
-

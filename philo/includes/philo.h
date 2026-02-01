@@ -6,7 +6,7 @@
 /*   By: alcacere <alcacere@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/31 21:48:37 by alcacere          #+#    #+#             */
-/*   Updated: 2026/01/31 22:32:29 by alcacere         ###   ########.fr       */
+/*   Updated: 2026/02/01 03:21:59 by alcacere         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,6 @@
 # include <limits.h>
 # include <stdbool.h>
 
-# define RESET   "\033[0m"
-# define RED     "\033[1;31m"
-# define GREEN   "\033[1;32m"
-# define YELLOW  "\033[1;33m"
-# define BLUE    "\033[1;34m"
-
 typedef enum e_error
 {
 	NUM_ARG_ERROR,
@@ -37,7 +31,7 @@ typedef enum e_error
 	TIMETO_ARG_ERROR,
 	MAX_MEAL_ARG_ERROR,
 	UNKNOWN_ERROR
-} t_error;
+}	t_error;
 
 typedef enum e_time_to
 {
@@ -46,7 +40,7 @@ typedef enum e_time_to
 	TIME_TO_SLEEP
 }	t_time_to;
 
-typedef struct s_simulation_state t_simulation_state;
+typedef struct s_simulation_state	t_simulation_state;
 
 typedef struct s_philo
 {
@@ -58,7 +52,7 @@ typedef struct s_philo
 	pthread_mutex_t		*left_fork;
 	pthread_mutex_t		*right_fork;
 	t_simulation_state	*state;
-} t_philo;
+}	t_philo;
 
 typedef struct s_simulation_state
 {
@@ -71,7 +65,7 @@ typedef struct s_simulation_state
 	long				time_to[3];
 	int					n_philos;
 	int					max_meals;
-} t_simulation_state;
+}	t_simulation_state;
 
 // Parsing functions;
 void	parse_input(int ac, char **av, t_simulation_state *state);
@@ -91,5 +85,6 @@ void	*monitor_routine(void *arg);
 // error & cleanup
 void	error_exit(t_error error, t_simulation_state *state);
 void	cleanup(t_simulation_state *state);
+void	print_message(t_philo *philo, char *str);
 
 #endif

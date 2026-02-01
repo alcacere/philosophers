@@ -6,7 +6,7 @@
 /*   By: alcacere <alcacere@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/31 21:47:51 by alcacere          #+#    #+#             */
-/*   Updated: 2026/02/01 00:20:08 by alcacere         ###   ########.fr       */
+/*   Updated: 2026/02/01 03:33:48 by alcacere         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,8 +61,8 @@ void	*monitor_routine(void *arg)
 	state = (t_simulation_state *)arg;
 	while (true)
 	{
-		i = 0;
-		while (i < state->n_philos)
+		i = -1;
+		while (++i < state->n_philos)
 		{
 			if (philo_died(&state->philos[i]))
 			{
@@ -75,11 +75,10 @@ void	*monitor_routine(void *arg)
 				pthread_mutex_unlock(state->write_lock);
 				return (NULL);
 			}
-			i++;
 		}
 		if (check_all_eat(state))
 			return (NULL);
-		usleep(800);
+		usleep(1000);
 	}
 	return (NULL);
 }

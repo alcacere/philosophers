@@ -3,29 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   routine.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alcacere <alcacere@student.42madrid.com>   +#+  +:+       +#+        */
+/*   By: alcacere <alcacere@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/31 21:47:30 by alcacere          #+#    #+#             */
-/*   Updated: 2026/02/01 00:29:58 by alcacere         ###   ########.fr       */
+/*   Updated: 2026/02/01 03:06:16 by alcacere         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
-
-void	print_message(t_philo *philo, char *str)
-{
-	long	time;
-
-	pthread_mutex_lock(philo->state->write_lock);
-	pthread_mutex_lock(&philo->state->sim_lock);
-	if (philo->state->simulation_running)
-	{
-		time = get_time() - philo->state->start_time;
-		printf("%ld %d %s\n", time, philo->id, str);
-	}
-	pthread_mutex_unlock(&philo->state->sim_lock);
-	pthread_mutex_unlock(philo->state->write_lock);
-}
 
 static void	update_meal_status(t_philo *philo)
 {
@@ -110,4 +95,3 @@ void	*routine(void *arg)
 	}
 	return (NULL);
 }
-

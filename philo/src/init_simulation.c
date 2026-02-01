@@ -76,7 +76,7 @@ void	init_simulation(t_simulation_state *state, int ac, char **av)
 	state->max_meals = -1;
 	if (ac == 6)
 		state->max_meals = (int)ft_atol(av[5]);
-	state->simulation_running = 1; 
+	state->simulation_running = 1;
 	state->start_time = get_time();
 	if (init_global_mutexes(state))
 		error_exit(MALLOC_ERROR, state);
@@ -85,4 +85,3 @@ void	init_simulation(t_simulation_state *state, int ac, char **av)
 	if (init_philos(state))
 		error_exit(MALLOC_ERROR, state);
 }
-
