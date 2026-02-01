@@ -6,7 +6,7 @@
 /*   By: alcacere <alcacere@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/31 21:47:51 by alcacere          #+#    #+#             */
-/*   Updated: 2026/02/01 03:33:48 by alcacere         ###   ########.fr       */
+/*   Updated: 2026/02/01 05:30:00 by alcacere         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,8 +72,7 @@ void	*monitor_routine(void *arg)
 				pthread_mutex_lock(state->write_lock);
 				printf("%ld %d died\n", get_time() - state->start_time,
 					state->philos[i].id);
-				pthread_mutex_unlock(state->write_lock);
-				return (NULL);
+				return (pthread_mutex_unlock(state->write_lock), NULL);
 			}
 		}
 		if (check_all_eat(state))
