@@ -6,7 +6,7 @@
 /*   By: alcacere <alcacere@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/31 21:47:30 by alcacere          #+#    #+#             */
-/*   Updated: 2026/02/01 03:06:16 by alcacere         ###   ########.fr       */
+/*   Updated: 2026/02/01 20:08:49 by alcacere         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,6 +76,8 @@ void	*routine(void *arg)
 	t_philo	*philo;
 
 	philo = (t_philo *)arg;
+	if (philo->state->max_meals == 0)
+		return (NULL);
 	if (philo->id % 2 == 0)
 		ft_usleep(10);
 	while (is_simulation_active(philo))

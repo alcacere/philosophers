@@ -6,7 +6,7 @@
 /*   By: alcacere <alcacere@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/31 21:48:14 by alcacere          #+#    #+#             */
-/*   Updated: 2026/01/31 23:02:07 by alcacere         ###   ########.fr       */
+/*   Updated: 2026/02/01 06:23:43 by alcacere         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,13 +69,17 @@ static int	init_global_mutexes(t_simulation_state *state)
 
 void	init_simulation(t_simulation_state *state, int ac, char **av)
 {
+	state->philos = NULL;
+	state->forks = NULL;
+	state->write_lock = NULL;
 	state->n_philos = (int)ft_atol(av[1]);
 	state->time_to[TIME_TO_DIE] = ft_atol(av[2]);
 	state->time_to[TIME_TO_EAT] = ft_atol(av[3]);
 	state->time_to[TIME_TO_SLEEP] = ft_atol(av[4]);
-	state->max_meals = -1;
 	if (ac == 6)
 		state->max_meals = (int)ft_atol(av[5]);
+	else
+		state->max_meals = -1;
 	state->simulation_running = 1;
 	state->start_time = get_time();
 	if (init_global_mutexes(state))
