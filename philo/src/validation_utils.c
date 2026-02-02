@@ -6,7 +6,7 @@
 /*   By: alcacere <alcacere@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/31 21:47:11 by alcacere          #+#    #+#             */
-/*   Updated: 2026/02/01 06:09:34 by alcacere         ###   ########.fr       */
+/*   Updated: 2026/02/02 02:44:56 by alcacere         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "philo.h"
@@ -38,7 +38,7 @@ long	ft_atol(const char *str)
 	{
 		result = result * 10 + (*str - '0');
 		if (result >= INT_MAX)
-			return (-1);
+			return (-2);
 		str++;
 	}
 	if (*str != '\0')

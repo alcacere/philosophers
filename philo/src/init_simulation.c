@@ -6,7 +6,7 @@
 /*   By: alcacere <alcacere@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/31 21:48:14 by alcacere          #+#    #+#             */
-/*   Updated: 2026/02/02 01:49:54 by alcacere         ###   ########.fr       */
+/*   Updated: 2026/02/02 02:57:43 by alcacere         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,6 +80,8 @@ int	init_simulation(t_simulation_state *state, int ac, char **av)
 		state->max_meals = (int)ft_atol(av[5]);
 	else
 		state->max_meals = -1;
+	if (validate_args(state))
+		return (1);
 	state->simulation_running = 1;
 	state->start_time = get_time();
 	if (init_global_mutexes(state))
