@@ -6,7 +6,7 @@
 /*   By: alcacere <alcacere@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/31 21:48:37 by alcacere          #+#    #+#             */
-/*   Updated: 2026/02/01 03:21:59 by alcacere         ###   ########.fr       */
+/*   Updated: 2026/02/01 22:41:04 by alcacere         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,7 +83,7 @@ void	*routine(void *arg);
 void	*monitor_routine(void *arg);
 
 // error & cleanup
-void	error_exit(t_error error, t_simulation_state *state);
+int		error_exit(t_error error, t_simulation_state *state);
 void	cleanup(t_simulation_state *state);
 void	print_message(t_philo *philo, char *str);
 

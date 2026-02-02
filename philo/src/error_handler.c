@@ -6,13 +6,13 @@
 /*   By: alcacere <alcacere@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/31 21:48:21 by alcacere          #+#    #+#             */
-/*   Updated: 2026/02/01 03:18:03 by alcacere         ###   ########.fr       */
+/*   Updated: 2026/02/01 22:40:38 by alcacere         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-void	error_exit(t_error error, t_simulation_state *state)
+int	error_exit(t_error error, t_simulation_state *state)
 {
 	const char	*str_error[] = {
 	[NUM_ARG_ERROR] = "Error: Wrong number of arguments",
@@ -30,5 +30,5 @@ void	error_exit(t_error error, t_simulation_state *state)
 	printf("%s\n", str_error[error]);
 	if (state)
 		cleanup(state);
-	exit(1);
+	return (1);
 }

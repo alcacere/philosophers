@@ -6,7 +6,7 @@
 /*   By: alcacere <alcacere@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/31 21:48:14 by alcacere          #+#    #+#             */
-/*   Updated: 2026/02/01 06:23:43 by alcacere         ###   ########.fr       */
+/*   Updated: 2026/02/02 01:04:10 by alcacere         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,9 +83,9 @@ void	init_simulation(t_simulation_state *state, int ac, char **av)
 	state->simulation_running = 1;
 	state->start_time = get_time();
 	if (init_global_mutexes(state))
-		error_exit(MALLOC_ERROR, state);
+		return(error_exit(MALLOC_ERROR, state));
 	if (init_forks(state))
-		error_exit(MALLOC_ERROR, state);
+		return(error_exit(MALLOC_ERROR, state));
 	if (init_philos(state))
-		error_exit(MALLOC_ERROR, state);
+		return(error_exit(MALLOC_ERROR, state));
 }
