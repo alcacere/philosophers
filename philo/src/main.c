@@ -6,7 +6,7 @@
 /*   By: alcacere <alcacere@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/31 21:48:03 by alcacere          #+#    #+#             */
-/*   Updated: 2026/02/01 06:21:55 by alcacere         ###   ########.fr       */
+/*   Updated: 2026/02/02 01:17:48 by alcacere         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,8 @@ int	main(int ac, char **av)
 {
 	t_simulation_state	state;
 
-	parse_input(ac, av, &state);
+	if (parse_input(ac, av, &state))
+		return (1);
 	if (start_threads(&state))
 		return (1);
 	cleanup(&state);

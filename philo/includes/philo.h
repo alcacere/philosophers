@@ -6,7 +6,7 @@
 /*   By: alcacere <alcacere@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/31 21:48:37 by alcacere          #+#    #+#             */
-/*   Updated: 2026/02/01 22:41:04 by alcacere         ###   ########.fr       */
+/*   Updated: 2026/02/02 01:49:00 by alcacere         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,11 +68,11 @@ typedef struct s_simulation_state
 }	t_simulation_state;
 
 // Parsing functions;
-void	parse_input(int ac, char **av, t_simulation_state *state);
+int		parse_input(int ac, char **av, t_simulation_state *state);
 long	ft_atol(const char *str);
 
 // Inits;
-void	init_simulation(t_simulation_state *state, int ac, char **av);
+int		init_simulation(t_simulation_state *state, int ac, char **av);
 
 // Time functions
 long	get_time(void);

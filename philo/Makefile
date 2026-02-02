@@ -1,7 +1,7 @@
 NAME = philo
 
-CC = gcc
-CFLAGS = -Wall -Wextra -Werror -pthread -g3
+CC = cc
+CFLAGS = -Wall -Wextra -Werror -pthread
 
 RM = rm -rf
 
@@ -10,16 +10,16 @@ OBJS_DIR = obj/
 BIN_DIR = bin/
 INCS_DIR = includes/
 
-SRCS = ./$(SRCS_DIR)main.c \
-		./$(SRCS_DIR)parser.c \
-		./$(SRCS_DIR)error_handler.c \
-		./$(SRCS_DIR)validation_utils.c \
-		./$(SRCS_DIR)monitor.c \
-		./$(SRCS_DIR)routine.c \
-		./$(SRCS_DIR)time.c \
-		./$(SRCS_DIR)cleanup.c \
-		./$(SRCS_DIR)init_simulation.c \
-		./$(SRCS_DIR)print_msg.c
+SRCS = $(SRCS_DIR)main.c \
+       $(SRCS_DIR)parser.c \
+       $(SRCS_DIR)error_handler.c \
+       $(SRCS_DIR)validation_utils.c \
+       $(SRCS_DIR)monitor.c \
+       $(SRCS_DIR)routine.c \
+       $(SRCS_DIR)time.c \
+       $(SRCS_DIR)cleanup.c \
+       $(SRCS_DIR)init_simulation.c \
+       $(SRCS_DIR)print_msg.c
 
 OBJS = $(patsubst $(SRCS_DIR)%.c, $(OBJS_DIR)%.o, $(SRCS))
 
@@ -31,18 +31,20 @@ all: $(EXECUTABLE)
 
 $(EXECUTABLE): $(OBJS)
 	@mkdir -p $(BIN_DIR)
-	$(CC) $(CFLAGS) -o $@ $(OBJS)
-	@echo "philo compiled successfully in $(EXECUTABLE)!"
+	@$(CC) $(CFLAGS) -o $@ $(OBJS)
+	@echo "$(NAME) compiled successfully in $(EXECUTABLE)!"
 
-$(OBJS_DIR)/%.o: $(SRCS_DIR)%.c
+$(OBJS_DIR)%.o: $(SRCS_DIR)%.c
 	@mkdir -p $(OBJS_DIR)
-	$(CC) $(CFLAGS) -c $< -o $@
+	@$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	$(RM) $(OBJS_DIR)
+	@$(RM) $(OBJS_DIR)
+	@echo "Objects directory removed."
 
 fclean: clean
-	$(RM) $(EXECUTABLE) $(BIN_DIR)
+	@$(RM) $(BIN_DIR)
+	@echo "Binary directory removed."
 
 re: fclean all
 
