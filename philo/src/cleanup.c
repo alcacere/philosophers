@@ -6,7 +6,7 @@
 /*   By: alcacere <alcacere@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/31 21:48:27 by alcacere          #+#    #+#             */
-/*   Updated: 2026/01/31 23:05:55 by alcacere         ###   ########.fr       */
+/*   Updated: 2026/02/02 02:33:45 by alcacere         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,7 @@ void	cleanup(t_simulation_state *state)
 	{
 		pthread_mutex_destroy(state->write_lock);
 		free(state->write_lock);
+		state->write_lock = NULL;
 	}
 	pthread_mutex_destroy(&state->sim_lock);
 }

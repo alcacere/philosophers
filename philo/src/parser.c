@@ -6,7 +6,7 @@
 /*   By: alcacere <alcacere@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/31 21:47:43 by alcacere          #+#    #+#             */
-/*   Updated: 2026/02/02 01:13:46 by alcacere         ###   ########.fr       */
+/*   Updated: 2026/02/02 02:31:30 by alcacere         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,8 @@ int	parse_input(int ac, char **av, t_simulation_state *state)
 {
 	if (ac < 5 || ac > 6)
 		return (error_exit(NUM_ARG_ERROR, NULL));
-	init_simulation(state, ac, av);
+	if (init_simulation(state, ac, av))
+		return (1);
 	if (validate_args(state))
 		return (1);
 	return (0);
